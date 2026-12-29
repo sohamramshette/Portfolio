@@ -289,6 +289,64 @@ const projectDB: Record<string, any> = {
     theme: "from-emerald-600/30 to-teal-600/30",
     accent: "text-emerald-500"
   },
+  "jarvis": {
+    title: "JARVIS",
+    tagline: "A provider-agnostic, 37,000-line Python AI assistant built on Dependency Inversion across 19 subpackages for voice, vision, memory, web research, and safe autonomous desktop control.",
+    overview: "JARVIS is a personal AI assistant core framework structured around Clean Architecture and Dependency Inversion. Every capability—reasoning, speech-to-text, text-to-speech, wake-word detection, memory, vision, browser control, tools, and system telemetry—sits behind 13 abstract interface contracts wired through an IoC ServiceContainer and an asynchronous publish/subscribe event bus. Pluggable adapters span OpenAI, Anthropic Claude, Google Gemini, IBM Watsonx/Granite, local Ollama/vLLM, OpenAI Whisper, Deepgram, Edge TTS, ElevenLabs, Playwright, and deterministic mock providers for offline testing.\n\nAcross Phases 1–10 (plus later additions including screen recording, teaching/knowledge intelligence, and Windows quick-launchers hey_jarvis.cmd / jarvis.cmd), JARVIS combines continuous hands-free voice interaction (AdaptiveEnergyVAD, ring-buffered pre-capture, barge-in interruption) with a unified context engine, intent classifier, proactive clarification gating, DAG-based task planning, secret-scrubbed JSONL audit logs, and sandboxed desktop/web execution.",
+    problem: [
+      "Most personal assistant prototypes hard-code a single LLM, STT, or TTS vendor, making them brittle, expensive, and hard to test offline.",
+      "Giving an AI agent access to desktop apps, files, and browsers introduces prompt-injection, directory-traversal, credential-leakage, and destructive-action risks.",
+      "Multi-step voice commands often fail silently when tools error, screen state shifts, or initial wake syllables get clipped.",
+      "Unbounded chat histories bloat token budgets and lose long-term user preferences and facts across restarts.",
+      "Mixing unverified web or OCR text directly into prompts exposes users to hidden instruction hijacking and unsafe actions."
+    ],
+    solution: [
+      "Designed 13 abstract interfaces (jarvis/interfaces/) with an IoC ServiceContainer, async event bus, typed pydantic-settings config (SecretStr), and FallbackReasoningEngine failover across cloud and local LLMs.",
+      "Built a hands-free voice pipeline using sounddevice 16 kHz capture, a 5-second AudioRingBuffer (0.5s pre-buffer), AdaptiveEnergyVAD, offline OpenWakeWord (hey_jarvis_v0.1.onnx), neural TTS streaming, and barge-in cancellation.",
+      "Implemented hybrid persistent memory combining SQLite FTS5 full-text search, local TF-IDF/n-gram vector similarity, recency/importance ranking, and background fact extraction.",
+      "Planned compound requests as validated DAGs (TaskGraphPlanner) executed via an Observe → Think → Confirm → Act → Verify → Replan loop with DOM-to-vision fallback and instant voice/text abort.",
+      "Enforced strict security layers: sandboxed path validation, approved app allowlists, permission/confirmation gates, credential redaction in logs and prompts, and untrusted-content boundary markers.",
+      "Added deep extensibility including knowledge/teaching/math/code-intel modules, screen recording, web research ranking, reminders/workflows, and 153 automated pytest files with deterministic mock providers."
+    ],
+    techStack: [
+      "Python 3.10+",
+      "Pydantic v2 & pydantic-settings",
+      "OpenWakeWord (ONNX Runtime)",
+      "SoundDevice / SoundFile / Miniaudio",
+      "Edge TTS / ElevenLabs / OpenAI TTS",
+      "Whisper / Deepgram STT",
+      "SQLite FTS5 & Local Vector Store",
+      "Playwright",
+      "OpenAI / Anthropic / Gemini / Watsonx / Ollama",
+      "pytest / pytest-asyncio"
+    ],
+    features: [
+      "Hands-free real-time voice loop with offline \"Hey JARVIS\" wake-word detection, adaptive energy VAD, ring-buffered pre-capture, dual keyboard/voice activation, neural TTS queue, and barge-in interruption.",
+      "Multi-provider AI engine with automatic fallback across OpenAI, Anthropic, Gemini, IBM Watsonx/Granite, local Ollama/vLLM, and mock providers—paired with pluggable Whisper/Deepgram/local STT and Edge/OpenAI/ElevenLabs TTS.",
+      "Dependency-aware DAG task planner and autonomous executor with cycle checks, --explain-plan / --dry-run CLI modes, visual verification, failure recovery, and instant stop/cancel interruption.",
+      "Hybrid persistent memory (SQLiteMemoryStore with FTS5 + LocalVectorMemoryStore) plus working, semantic, episodic, and visual memory with automatic post-turn fact extraction.",
+      "Security-first tool framework (ToolDispatcher) covering allowlisted app launching, sandboxed filesystem operations, Playwright/HTTP browsing, screen capture/recording, process/network controls, and secret-scrubbed JSONL audit logging.",
+      "Rich CLI and assistant ecosystem (jarvis/cli.py) spanning reminders, scheduling, proactive notifications, multi-source web research, knowledge/teaching engine, diagnostics, and 20+ mock-backed subsystems."
+    ],
+    workflow: [
+      "Audio capture streams 16 kHz mono PCM through a sliding AudioRingBuffer into AdaptiveEnergyVAD and offline OpenWakeWord (or accepts direct keyboard/CLI text input), then transcribes speech via the configured STT provider.",
+      "ContextManager assembles a token-budgeted snapshot from bounded chat history, hybrid SQLite FTS5 + vector memories, active window/screen vision state, browser session info, and recent observations—redacting secrets and isolating untrusted content.",
+      "IntentClassifier (fast heuristics + LLM fallback) extracts structured intent and confidence while gating ambiguous or destructive requests through proactive clarification.",
+      "TaskGraphPlanner builds and validates a cycle-free DAG of TaskNodes with prerequisite checks, tool validation, and budget limits.",
+      "AutonomousTaskExecutor runs each node through permission/confirmation checks, dispatches tools via ToolDispatcher, verifies outcomes (including visual checks), adapts or replans on failure, and emits secret-scrubbed audit logs.",
+      "ResponseGenerator formats outcome-aware speech (SUCCESS, PARTIAL, BLOCKED), streams it through the TTS queue to speaker playback, and evaluates turns asynchronously to persist new long-term memories."
+    ],
+    stats: [
+      "211 Python Source Files",
+      "37,230 Lines of Code",
+      "19 Core Subpackages",
+      "153 Test Files"
+    ],
+    github: "",
+    demo: "",
+    theme: "from-blue-600/30 to-cyan-500/30",
+    accent: "text-cyan-500"
+  },
   "quizzpulse": {
     title: "QuizzPulse",
     tagline: "Live Interactive Quiz Web Application with Real-Time Analytics and Anti-Tampering Sync.",

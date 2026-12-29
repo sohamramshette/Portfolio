@@ -68,6 +68,17 @@ const projects = [
     color: "from-emerald-500/30 to-teal-500/30",
   },
   {
+    slug: "jarvis",
+    title: "JARVIS",
+    description: "Modular Clean Architecture Python personal AI assistant featuring offline \"Hey JARVIS\" wake-word detection, real-time voice conversation, multi-provider LLM reasoning with tool calling, hybrid SQLite FTS5 + local vector memory, screen vision, browser automation, and DAG task execution.",
+    tags: ["Python", "AI Agents", "Voice & Wake Word", "Clean Architecture", "SQLite FTS5"],
+    github: "",
+    demo: "",
+    status: "In Progress",
+    year: "September 2026",
+    color: "from-blue-500/30 to-cyan-500/30",
+  },
+  {
     slug: "quizzpulse",
     title: "QuizzPulse",
     description: "Real-time full-stack quiz platform featuring server-synchronized countdown timers, Socket.io updates, and automated leaderboard ranking.",
