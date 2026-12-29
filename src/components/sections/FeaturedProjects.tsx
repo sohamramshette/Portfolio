@@ -79,6 +79,18 @@ const projects = [
     color: "from-emerald-500/30 to-teal-500/30",
   },
   {
+    slug: "aicte-verifyai",
+    title: "AICTE VerifyAI",
+    description: "Full-stack regulatory compliance and document-forensics portal (SIH PS 26261) built with React 19, FastAPI, PostgreSQL, OpenCV, and Sarvam Document AI—featuring four role-based dashboards, OCR extraction, red-box tamper localization, and auditable workflows.",
+    tags: ["FastAPI", "React 19", "OpenCV Forensics", "Sarvam AI", "SIH 26261"],
+    github: "https://github.com/sohamramshette/SIH11",
+    demo: "https://verifyai-phi.vercel.app/",
+    video: "https://youtu.be/j0GSbc8im7E?si=ntv2kmBeqJcqApj-",
+    status: "Completed",
+    year: "October 2026",
+    color: "from-indigo-500/30 to-blue-500/30",
+  },
+  {
     slug: "jarvis",
     title: "JARVIS",
     description: "Modular Clean Architecture Python personal AI assistant featuring offline \"Hey JARVIS\" wake-word detection, real-time voice conversation, multi-provider LLM reasoning with tool calling, hybrid SQLite FTS5 + local vector memory, screen vision, browser automation, and DAG task execution.",

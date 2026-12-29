@@ -347,6 +347,65 @@ const projectDB: Record<string, any> = {
     theme: "from-emerald-600/30 to-teal-600/30",
     accent: "text-emerald-500"
   },
+  "aicte-verifyai": {
+    title: "AICTE VerifyAI",
+    tagline: "A four-role institutional compliance and AI document-forensics platform for SIH 26261 featuring OCR extraction, visual tamper localization, and auditable regulatory workflows.",
+    overview: "Built for Smart India Hackathon Problem Statement ID 26261, AICTE VerifyAI addresses manual bottlenecks in reviewing institutional applications for Extension of Approval, new courses, and intake variations. The React 19 frontend provides an Indian government portal interface (#102D52 navy, emerald, amber, slate) spanning a public status-search landing page and four role-specific portals: College Representative, Verification Officer, Senior Regional Director, and System Admin—complete with a 6-step filing wizard, document upload checklist, clarification threads, escalation workflows, CSV compliance exports, and a global ErrorBoundary.\n\nOn the server side, a FastAPI + SQLAlchemy 2 + PostgreSQL backend exposes 35 REST endpoints backed by 8 ORM models, JWT/bcrypt authentication, RBAC permissions, and PyMuPDF page rendering. Its forensics orchestrator combines a Sarvam Document AI client (extracting structured parameters for the \"Golden 5\" statutory dossier types) with three OpenCV/Pillow image-analysis adapters—Error Level Analysis (ViT-ELA, JPEG Q=90), Laplacian/Sobel local noise-variance clustering (DocTamper-DTD), and QR/ink-stamp/signature/letterhead detection (yolov8-doc-statutory)—rendering interactive red dashed tamper bounding boxes and side-by-side OCR jump-to-box review.",
+    problem: [
+      "Regulatory teams manually scrutinize hundreds of scanned PDF dossiers—land deeds, building plans, Fire NOCs, faculty rosters, and affiliation letters—causing approval bottlenecks.",
+      "Tampered text, altered dates/numbers, expired NOCs, or forged stamps and signatures can slip past routine visual checks.",
+      "Duplicate or \"ghost\" faculty listed across multiple colleges distorts Student-to-Faculty Ratio compliance declarations.",
+      "Lack of clear separation between automated AI suggestions and human officer remarks weakens accountability in statutory decisions.",
+      "Limited audit traceability makes it hard to track why applications were queried, escalated, returned, approved, or rejected across regional directorates."
+    ],
+    solution: [
+      "Built a four-role portal (College, Verification Officer, Senior Regional Director, System Admin) covering filing, document upload, scrutiny queues, clarification requests, escalation, directorate determination, and compliance reporting.",
+      "Integrated Sarvam Document AI (api.sarvam.ai) with typed JSON schemas for Golden 5 dossiers (Land Deed, Fire Safety NOC, Faculty Roster, Building Plan, Affiliation Letter) plus PyMuPDF PDF processing.",
+      "Implemented a FastAPI ForensicsOrchestrator running Error Level Analysis (JPEG Q=90), Laplacian/Sobel noise-variance tamper localization, and QR/stamp/signature/letterhead detection, saving overlays, masks, and crops per page.",
+      "Added a multi-mode document forensics viewer with toggleable red dashed bounding boxes, floating alert labels, and \"Locate Red Box\" jump links from the OCR extraction table.",
+      "Designed neutral preliminary check statuses, explicit visual separation between AI extractions and human officer scrutiny remarks, and chronological audit trails (AUD-xxxx) with dynamic CSV export.",
+      "Included synthetic genuine and tampered PDF sample dossiers (generate_sample_dossiers.py) and 9 pytest backend test modules for repeatable end-to-end validation."
+    ],
+    techStack: [
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS 4",
+      "React Router 7",
+      "FastAPI",
+      "SQLAlchemy 2 & Alembic",
+      "PostgreSQL (psycopg)",
+      "OpenCV / Pillow / PyMuPDF",
+      "Sarvam Document AI API",
+      "JWT / bcrypt & pytest"
+    ],
+    features: [
+      "Four role-based dashboards (College, Verification Officer, Senior Regional Director, System Admin) with protected routing, ErrorBoundary resilience, and a public landing/status-search page.",
+      "Six-step institutional application wizard, 10 MB PDF/PNG/JPG upload checklist, formal clarification query modal, and directorate escalation/decision workflows.",
+      "Multi-mode document forensics viewer pinning suspected text/seal alterations with toggleable red dashed bounding boxes, floating risk labels, and \"Locate Red Box\" OCR row linking.",
+      "Sarvam Document AI OCR extraction client targeting Golden 5 regulatory schemas (land contiguity, Fire NOC validity, cadre ratios, building approvals, affiliation details) with PyMuPDF fallback.",
+      "FastAPI + PostgreSQL backend with 35 API endpoints, 8 SQLAlchemy ORM models, Alembic migrations, JWT/bcrypt auth, RBAC enforcement, and object-storage asset persistence.",
+      "Compliance analytics, officer performance views, chronological audit ledger, dynamic CSV exports, and synthetic genuine vs. tampered PDF sample dossiers."
+    ],
+    workflow: [
+      "An institution signs into /college, completes the 6-step application wizard, and uploads statutory PDFs/images validated by type and size.",
+      "The FastAPI backend authenticates requests via JWT/bcrypt RBAC, stores dossiers, renders PDF pages via PyMuPDF, and kicks off the document analysis pipeline.",
+      "sarvam_client extracts structured dossier fields against Golden 5 JSON schemas while ForensicsOrchestrator executes ELA (JPEG Q=90), Laplacian/Sobel noise-variance localization, and QR/stamp/signature/letterhead detection.",
+      "Generated masks, overlays, crops, TamperAnalysis, YOLODetection, and synthesized Finding records persist in PostgreSQL alongside updated document check statuses.",
+      "Verification Officers review documents side-by-side in /verification with red-box overlays and OCR jump links, record neutral preliminary checks, issue clarification queries, or escalate suspect cases.",
+      "Senior Regional Directors review escalated dossiers in /senior-officer (with clear AI vs. human remark separation), record statutory decisions into the audit trail, and export compliance reports as CSV."
+    ],
+    stats: [
+      "4 Role-Based Portals",
+      "35 API Endpoints",
+      "46 Backend Tests",
+      "8 ORM Models"
+    ],
+    github: "https://github.com/sohamramshette/SIH11",
+    demo: "https://verifyai-phi.vercel.app/",
+    video: "https://youtu.be/j0GSbc8im7E?si=ntv2kmBeqJcqApj-",
+    theme: "from-indigo-600/30 to-blue-600/30",
+    accent: "text-blue-500"
+  },
   "jarvis": {
     title: "JARVIS",
     tagline: "A provider-agnostic, 37,000-line Python AI assistant built on Dependency Inversion across 19 subpackages for voice, vision, memory, web research, and safe autonomous desktop control.",
