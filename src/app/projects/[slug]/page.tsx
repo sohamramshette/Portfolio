@@ -347,6 +347,65 @@ const projectDB: Record<string, any> = {
     theme: "from-emerald-600/30 to-teal-600/30",
     accent: "text-emerald-500"
   },
+  "aicte-fdr-management-portal": {
+    title: "AICTE FDR Management Portal",
+    tagline: "A multi-tenant FDR verification and fraud-risk portal combining private document forensics, hash-chained audit trails, live integrity monitoring, and bank-confirmation workflows.",
+    overview: "Built as a full-stack prototype for managing AICTE-style Security Deposits and Fixed Deposit Receipts (FDRs), this portal streamlines the lifecycle from institution registration and private PDF/image submission through OCR field extraction, forensic verification, reviewer determination, maturity reminders, and release requests. Authentication uses short-lived JWT Bearer tokens stored strictly in memory (never localStorage), paired with strict tenant isolation ensuring Institution B cannot access Institution A's records or documents, and dedicated roles for institutions, reviewers, and AICTE administrators.\n\nLater iterations (LEVEL UP and ALMOST DONE on Oct 30, 2026) expanded the backend to 19 domain services and 59 API endpoints, adding four major security and trust capabilities: a genesis-linked, SHA-256 hash-chained tamper-evident AuditLog with CSV-injection-safe export, a live document integrity monitor verifying stored files against recorded checksums, an explainable 0–100 rule-based FDR risk & trust scoring engine (flagging identifier collisions, amount/date mismatches, invalid IFSC codes, and unexplained version edits), and a state-machined Bank Confirmation Tracker with automated deadline monitoring jobs.",
+    problem: [
+      "Higher-education security deposit (FDR) scrutiny relies on manual checking of bank receipts, amounts, maturity dates, and IFSC codes across thousands of institutions.",
+      "Duplicate FDR identifiers, altered deposit figures, or silent post-upload file tampering are difficult to detect without automated checksum monitoring and cross-record checks.",
+      "Unprotected document folders or persistent browser localStorage tokens expose confidential financial instruments to cross-tenant access and token theft.",
+      "Standard mutable database logs cannot prove whether review histories or approval decisions were altered after the fact.",
+      "Manual follow-up with issuing banks lacks structured state transitions, discrepancy tracking, and deadline alerts."
+    ],
+    solution: [
+      "Enforced strict multi-tenant RBAC with memory-only short-lived JWTs (15m default), bcryptjs hashing, 12-character password minimums, rate limiting, Helmet headers, and Zod 4 validation—verified via cross-tenant browser E2E checks.",
+      "Isolated uploads in private server storage (server/private/uploads/fdr) with file-type signature validation, random storage keys, size caps (10 MiB default), SHA-256 checksums, and authorized-only streaming downloads.",
+      "Built a 19-service verification pipeline integrating Sarvam Document AI OCR, pdf-lib/pngjs/jpeg-js/jsQR document forensics, duplicate identifier detection, and an explainable 0–100 risk scoring engine (Low/Medium/High/Critical).",
+      "Added live stored-document integrity verification (document-integrity.service.js + integrity-monitor.job.js) recording mismatch alerts and version checksum history directly on each FDR.",
+      "Implemented a tamper-evident, hash-chained AuditLog (GENESIS_HASH + canonical SHA-256 chaining) with official-only access and formula-injection-safe CSV export.",
+      "Delivered a full Bank Confirmation Tracker (BankConfirmationRequest state machine + deadline job) alongside Recharts dashboards, notifications, maturity reminders, and release-request workflows."
+    ],
+    techStack: [
+      "React 19",
+      "Vite 6",
+      "React Router 7",
+      "Recharts 3",
+      "Express 5",
+      "MongoDB Atlas & Mongoose 9",
+      "Sarvam AI SDK (OCR)",
+      "JWT / bcryptjs / Helmet / Zod 4",
+      "pdf-lib / pngjs / jpeg-js / jsQR",
+      "Vitest / Playwright / node:test"
+    ],
+    features: [
+      "Multi-tenant institution registration, admin approval, reviewer queues, release-request handling, and notification feeds with memory-only JWT auth and strict tenant isolation.",
+      "Private FDR document vault with signature checks, SHA-256 checksums, authorized streaming, and automated/manual live integrity monitoring (integrity-monitor.job.js).",
+      "Sarvam AI OCR extraction, PDF/image/QR forensics (pdf-lib, pngjs, jpeg-js, jsQR), duplicate collision detection, and structured findings storage (ForensicAnalysis).",
+      "Explainable 0–100 FDR risk scoring (duplicate IDs, amount/maturity mismatches, impossible dates, invalid IFSC, low OCR confidence, version diffs) paired with trust scoring.",
+      "End-to-end Bank Confirmation Tracker enforcing valid state transitions (draft → pending_submission → submitted_to_bank → awaiting_bank_response → confirmed/discrepancy_found/closed) with automated deadline checks.",
+      "Tamper-evident hash-chained audit ledger with CSV-injection-safe exports, plus Playwright browser E2E, real-HTTP Phase 11 E2E, Vitest, and node:test suites."
+    ],
+    workflow: [
+      "An institution registers and logs in (memory-only JWT), receives AICTE admin approval, and submits an FDR record with a private PDF or image upload.",
+      "document-storage.service validates file signatures and size limits, stores the artifact outside any public root under a random key, and records its SHA-256 checksum and version.",
+      "The verification pipeline runs Sarvam OCR extraction (with a local test-only provider for CI), document-forensics image/QR checks, duplicate-ID collision scanning, and explainable 0–100 risk and trust scoring.",
+      "Background jobs periodically re-verify stored document checksums (integrity-monitor.job), track bank confirmation deadlines (bank-confirmation-deadline.job), and check maturities (maturity-reminder.job, opt-in).",
+      "Reviewers and admins manage queues, open BankConfirmationRequest workflows, record permitted decisions, and inspect analytics and notifications in the React 19 + Recharts frontend.",
+      "Every mutation appends a canonically serialized, SHA-256 hash-chained entry to AuditLog, exportable safely to CSV by authorized officials."
+    ],
+    stats: [
+      "59 API Endpoints",
+      "19 Backend Services",
+      "8 Mongoose Models",
+      "139 Automated Tests"
+    ],
+    github: "https://github.com/dhruvwadyalkar-svg/SiH_Ps_2",
+    demo: "https://si-h-ps-2.vercel.app/",
+    video: "https://www.youtube.com/watch?v=V8AJ4CsVWl4&feature=youtu.be",
+    theme: "from-violet-600/30 to-purple-600/30",
+    accent: "text-violet-500"
+  },
   "aicte-verifyai": {
     title: "AICTE VerifyAI",
     tagline: "A four-role institutional compliance and AI document-forensics platform for SIH 26261 featuring OCR extraction, visual tamper localization, and auditable regulatory workflows.",

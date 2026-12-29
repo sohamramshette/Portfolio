@@ -79,6 +79,18 @@ const projects = [
     color: "from-emerald-500/30 to-teal-500/30",
   },
   {
+    slug: "aicte-fdr-management-portal",
+    title: "AICTE FDR Management Portal",
+    description: "Full-stack security deposit and Fixed Deposit Receipt (FDR) verification platform (SIH PS 2) built with React 19, Express 5, MongoDB Atlas, and Sarvam AI OCR—featuring private document forensics, explainable risk scoring, bank confirmation tracking, and hash-chained audit logging.",
+    tags: ["React 19", "Express 5", "MongoDB Atlas", "Sarvam OCR", "AppSec"],
+    github: "https://github.com/dhruvwadyalkar-svg/SiH_Ps_2",
+    demo: "https://si-h-ps-2.vercel.app/",
+    video: "https://www.youtube.com/watch?v=V8AJ4CsVWl4&feature=youtu.be",
+    status: "Completed",
+    year: "October 2026",
+    color: "from-violet-500/30 to-purple-500/30",
+  },
+  {
     slug: "aicte-verifyai",
     title: "AICTE VerifyAI",
     description: "Full-stack regulatory compliance and document-forensics portal (SIH PS 26261) built with React 19, FastAPI, PostgreSQL, OpenCV, and Sarvam Document AI—featuring four role-based dashboards, OCR extraction, red-box tamper localization, and auditable workflows.",
