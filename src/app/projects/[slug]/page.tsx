@@ -11,6 +11,64 @@ import { ArrowLeft, ExternalLink, FileText, ImageIcon, CheckCircle2, Target, Zap
 import { FaGithub as Github } from "react-icons/fa"
 
 const projectDB: Record<string, any> = {
+  "ecovision-ai": {
+    title: "EcoVision AI",
+    tagline: "A multi-model AI waste detection and PostGIS hotspot-mapping platform connecting citizen reporting portals with municipal monitoring dashboards.",
+    overview: "EcoVision AI evolved from a single-model litter detector into an end-to-end civic monitoring platform split across a citizen portal (/public/*) and a municipal operations dashboard (/officials/*). Citizens upload waste photos or attach optional GPS coordinates via browser geolocation, receive structured waste classifications (organic, recyclable, residual) with AI-generated disposal advice, view nearby reported points on interactive MapLibre GL JS / OpenStreetMap maps, and earn pilot community points for reports and self-reported cleanups. Officials gain overview analytics, live WebSocket camera scanning, report history, configurable PostGIS hotspot clustering, and 0–100 priority severity scoring.\n\nOn the AI and data-engineering side, the latest evs2 build adds a deterministic multi-model fusion engine reconciling local YOLO11m detections (paired with a YOLO11n person-guard filter) against Groq Vision and Gemini Vision observations, tracking consensus, disagreements, and missed-object warnings. It also includes a fully audited Phase 2B dataset pipeline merging CC BY 4.0 datasets (TACO + keremberke/garbage-object-detection) into 11,296 deduplicated images and 76,017 bounding boxes, a Phase 2C baseline + SAHI 2×2 tiled evaluation, and ongoing Phase 3 two-stage YOLO11m transfer-learning experiments (exp_a_baseline reached 0.552 val mAP50 after 6 unfrozen epochs; exp_b_balanced is mid-run).",
+    problem: [
+      "Manual civic waste reporting rarely includes consistent material classification, spatial context, or cleanup prioritization.",
+      "A single lightweight waste detector trained on broad classes can produce false positives on people or miss distant/small street litter.",
+      "Public upload and inference endpoints are vulnerable to oversized files, spoofed extensions, bursts, and CPU saturation without strict request guards.",
+      "Merging public waste datasets naively introduces license conflicts, duplicate/flipped images across train/test splits, and severe class imbalance (residual at 2.81%).",
+      "Raw citizen reports without PostGIS spatial clustering make it hard for municipal teams to separate isolated litter from recurring hotspots."
+    ],
+    solution: [
+      "Built a FastAPI backend with least-privilege Supabase PostgreSQL/PostGIS runtime credentials, Alembic migrations, rollback-tested persistence, and optional user-consented POINT(lon lat) SRID 4326 storage.",
+      "Implemented a 3-model fusion pipeline (fusion_service.py) combining local YOLO11m (+ YOLO11n person detector) with Groq Vision (qwen/qwen3.8-27b) and Gemini Vision (gemini-3.5-flash-lite) via spatial IoU/IoS and semantic synonym matching.",
+      "Added deterministic report and hotspot severity scoring (0–100, low/medium/high/critical) and configurable PostGIS radius/min-report hotspot queries (GET /api/reports/hotspots).",
+      "Hardened citizen uploads and live WebSocket scanning with process-local body-size (10 MB), image-dimension, MIME/extension, rate, and bounded inference-queue protections (400/413/415/422/429/503).",
+      "Delivered separate /public (7 routes) and /officials (9 routes) React interfaces with interactive MapLibre maps, analytics, live camera snapshots, and Groq-powered waste-sorting Q&A.",
+      "Built an audited dataset preparation pipeline enforcing CC BY 4.0 licensing, D4 perceptual-hash deduplication (0 cross-split leaks), SAHI 2×2 benchmarking, and isolated two-stage YOLO11m fine-tuning runs."
+    ],
+    techStack: [
+      "Python 3.12",
+      "FastAPI",
+      "Ultralytics YOLO11m",
+      "Groq Vision / Llama 3.3",
+      "Google Gemini Vision",
+      "Supabase PostgreSQL + PostGIS",
+      "React 19 + TypeScript",
+      "Tailwind CSS 4",
+      "MapLibre GL JS",
+      "Three.js / GSAP"
+    ],
+    features: [
+      "Three-model waste verification fusing local YOLO11m bounding boxes with Groq Vision and Gemini Vision to surface confirmed detections, disagreements, and missed-object warnings.",
+      "Dual-portal React/TypeScript interface with dedicated citizen routes (report, history, nearby map, collections, awareness, profile) and officials dashboard (overview, live monitoring, AI results, complaints, hotspots, analytics, reports, users, settings).",
+      "Real-time webcam scanning over WebSocket (/api/live-detect) with frame throttling, zero automatic retention of live frames, and explicit snapshot persistence.",
+      "Supabase PostGIS spatial storage, paginated/filterable report APIs, MapLibre GL JS hotspot maps, and deterministic 0–100 operational severity badges.",
+      "Groq-backed waste explanation and disposal Q&A assistant alongside a pilot community points leaderboard and idempotent cleanup claim endpoint.",
+      "Audited ML lifecycle covering dataset curation (TACO + keremberke_god), Phase 2C baseline + SAHI evaluation, and Phase 3 transfer-learning experiment scripts and 17 backend test modules."
+    ],
+    workflow: [
+      "A citizen or official uploads an image (with optional browser GPS and display name) or streams downscaled webcam frames from the React/Vite app to FastAPI.",
+      "Request-protection middleware checks size, MIME/content match, image dimensions, per-IP rate limits, and bounded inference-queue capacity before parsing or inference.",
+      "The backend runs local YOLO11m waste detection (plus YOLO11n person filtering) alongside optional Groq Vision and Gemini Vision calls in worker threads.",
+      "fusion_service reconciles spatial overlap and semantic labels into consensus, disputed, and missed-object results, while severity_service assigns a 0–100 triage priority score.",
+      "Verified analyses persist atomically into Supabase PostgreSQL/PostGIS (detection_reports + detections) with temporary uploads deleted immediately afterward.",
+      "Dashboard and hotspot APIs aggregate stored records via PostGIS geography queries to drive MapLibre maps, analytics views, cleanup tracking, and community leaderboards, feeding back into Phase 2B/2C/3 model audits and fine-tuning."
+    ],
+    stats: [
+      "11,296 Prepared Images",
+      "76,017 Annotated Objects",
+      "3 Vision Models",
+      "0.552 Val mAP50"
+    ],
+    github: "https://github.com/dhruvwadyalkar-svg/EcoVision-AI",
+    demo: "",
+    theme: "from-green-600/30 to-emerald-600/30",
+    accent: "text-green-500"
+  },
   "slimora": {
     title: "SLIMORA",
     tagline: "An editorial 3D product storefront bringing handmade, borax-free slime to life with scroll-linked GLSL fluid morphing, an interactive packaging studio, and zero-dependency ASMR sound synthesis.",

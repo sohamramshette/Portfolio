@@ -12,6 +12,17 @@ import { fadeIn } from "@/lib/motion"
 
 const projects = [
   {
+    slug: "ecovision-ai",
+    title: "EcoVision AI",
+    description: "Full-stack environmental waste monitoring platform combining a FastAPI + Supabase PostGIS backend, a React/TypeScript dual-portal web app, and a three-model vision fusion pipeline (YOLO11m, Groq Vision, and Gemini Vision).",
+    tags: ["FastAPI", "YOLO11", "React 19", "PostGIS", "Multi-Model AI"],
+    github: "https://github.com/dhruvwadyalkar-svg/EcoVision-AI",
+    demo: "",
+    status: "Completed",
+    year: "December 2026",
+    color: "from-green-500/30 to-emerald-500/30",
+  },
+  {
     slug: "slimora",
     title: "SLIMORA",
     description: "Interactive 3D product showcase and ordering website for handmade, borax-free tactile slime, pairing a scroll-choreographed GLSL slime and glass jar studio with procedural Web Audio ASMR effects and a WhatsApp-ready order builder.",
