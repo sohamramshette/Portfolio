@@ -12,6 +12,28 @@ import { fadeIn } from "@/lib/motion"
 
 const projects = [
   {
+    slug: "airstrike",
+    title: "AIRSTRIKE",
+    description: "Cross-platform 2D space shooter and multi-subject CS suite unifying Java Swing, C++17 data structures, 32-bit 80386 assembly, OpenGL/GLUT graphics, and a TypeScript/HTML5 Canvas web client backed by Supabase for deterministic 1v1 multiplayer.",
+    tags: ["Java Swing", "C++17", "80386 Assembly", "OpenGL", "Supabase"],
+    github: "https://github.com/sohamramshette/AIRSTRIKE",
+    demo: "https://airstrike.sohamramshette2007.workers.dev/",
+    status: "Completed",
+    year: "November 2026",
+    color: "from-blue-500/30 to-cyan-500/30",
+  },
+  {
+    slug: "urban-environmental-digital-twin",
+    title: "Urban Environmental Digital Twin",
+    description: "Pune-focused environmental digital twin integrating 84,000+ station-hours of air quality, ERA5-Land weather reanalysis, and machine learning What-If policy simulations.",
+    tags: ["FastAPI", "React", "PostgreSQL", "Machine Learning", "Leaflet"],
+    github: "https://github.com/sohamramshette/PCCOE",
+    demo: "https://pccoe-75ji.onrender.com",
+    status: "Completed",
+    year: "October 2026",
+    color: "from-emerald-500/30 to-teal-500/30",
+  },
+  {
     slug: "quizzpulse",
     title: "QuizzPulse",
     description: "Real-time full-stack quiz platform featuring server-synchronized countdown timers, Socket.io updates, and automated leaderboard ranking.",

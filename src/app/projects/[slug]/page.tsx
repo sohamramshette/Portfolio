@@ -11,6 +11,111 @@ import { ArrowLeft, ExternalLink, FileText, ImageIcon, CheckCircle2, Target, Zap
 import { FaGithub as Github } from "react-icons/fa"
 
 const projectDB: Record<string, any> = {
+  "airstrike": {
+    title: "AIRSTRIKE",
+    tagline: "A dual-client 2D space shooter and standalone four-subject computer science suite verifying 19 course outcomes across OOP, data structures, assembly, graphics, and real-time multiplayer.",
+    overview: "AIRSTRIKE pairs a playable 2D space combat game with an autonomous academic demonstration platform covering all 19 Course Outcomes across four core CS subjects: PSOOP (Java Swing/AWT), Programming Laboratory (C++17), Computer Organization & Architecture (32-bit 80386 Assembly with added 64-bit simulation modules), and Computer Graphics Laboratory (C++17 with OpenGL/GLUT). A strict autonomy rule keeps each native module independently compilable and executable without JNI, sockets, or cross-language pipes, all coordinated through unified Windows launcher, build, and test scripts.\n\nTo widen access beyond the Java desktop build, AIRSTRIKE also ships an HTML5 Canvas + TypeScript web client configured for static deployment via Wrangler. Both clients connect to the same Supabase PostgreSQL backend with Row-Level Security (RLS) for pilot auth, match logs, and leaderboards, and add a 1v1 Score Attack mode using deterministic Mulberry32 PRNG wave seeding, ~10 Hz Realtime telemetry broadcasts, 20 CO-mapped Chaos Protocol anomalies, and a 292-line Hinglish/Bollywood reactive announcer.",
+    problem: [
+      "Core CS coursework across OOP, data structures, computer architecture, and graphics is typically scattered across disconnected, hard-to-demo toy programs.",
+      "Cross-language bindings (such as JNI or IPC bridges) create fragile setups where a failure in one module breaks evaluation of unrelated subjects.",
+      "Standard desktop-only Java apps limit accessibility for students on browsers and mobile/tablet touch devices.",
+      "Serverless multiplayer score-attack games lack a headless physics server, making naive client-submitted rankings vulnerable to premature submission and score inflation.",
+      "Unseeded enemy spawning and repetitive combat audio degrade fairness and replayability across competing players."
+    ],
+    solution: [
+      "Built four fully autonomous subject modules—PSOOP (Java), PL (manual C++17), COA (32-bit 80386 GAS assembly), and CGL (OpenGL/GLUT)—with zero JNI or IPC coupling and separate build/test runners.",
+      "Added a unified master launcher (airstrike.bat / airstrike.ps1) and test matrix covering all 19 Course Outcomes and 20 enemy archetypes.",
+      "Engineered a responsive HTML5 Canvas + TypeScript web client with desktop keyboard/mouse and mobile virtual touch controls sharing the same Supabase backend as the Java desktop client.",
+      "Synchronized 1v1 Score Attack matches via a shared Mulberry32 PRNG seed (exact 32-bit bitwise parity across TypeScript and Java) and Phoenix Channels WebSocket telemetry with monotonic sequence filtering.",
+      "Hardened serverless multiplayer settlement with SECURITY DEFINER RPCs, wall-clock elapsed validation, score-rate bounds (duration × 450) + 2000, and segregated provisional rankings so verified MMR stays frozen without an authoritative game server.",
+      "Integrated shared JSON-driven Chaos Protocol anomalies and a ring-buffered announcer engine across both desktop and web clients to prevent drift."
+    ],
+    techStack: [
+      "Java SE 26 (Swing / AWT)",
+      "C++17 (MinGW g++)",
+      "32-bit Intel 80386 Assembly (GAS)",
+      "OpenGL / GLU / GLUT",
+      "TypeScript 5.6",
+      "HTML5 Canvas",
+      "Vite 5.4",
+      "Supabase (PostgreSQL, PostgREST, Auth & Realtime)",
+      "Cloudflare Workers Assets (Wrangler)",
+      "Puppeteer Core / tsx"
+    ],
+    features: [
+      "Four standalone academic modules implementing custom data structures (no STL shortcuts), Booth's multiplication, restoring division, a 5-stage pipeline simulator, Bresenham/midpoint rasterization, clipping, and Phong lighting with local BMP textures.",
+      "Cross-platform 1v1 Score Attack multiplayer lifecycle (WAITING → READY → COUNTDOWN → ACTIVE → COMPLETED) supporting Browser vs Browser, Java vs Java, and Java vs Browser pairings.",
+      "Shared Supabase PostgreSQL cloud backend with GoTrue pilot auth, PostgREST match history, global single-player and provisional 1v1 leaderboards, RLS isolation, and seamless offline Guest Pilot fallback.",
+      "Chaos Protocol featuring 20 CO-mapped dynamic gameplay anomalies with compatibility rules, three-phase lifecycles, and synchronized dual-event convergences.",
+      "Context-aware Hinglish and Bollywood tactical announcer powered by 292 unique lines, 24 combat triggers, cooldown multipliers, and a 20-entry FIFO anti-repetition buffer.",
+      "Unified launcher, build, and automated regression suites covering Java, C++17, 80386 Assembly, OpenGL, and TypeScript clients."
+    ],
+    workflow: [
+      "The user launches airstrike.bat / airstrike.ps1 (or runs the Vite web client) to enter the Java game, browser edition, or any standalone PL, COA, or CGL module.",
+      "Each academic module compiles and executes independently in its own toolchain (javac, MinGW g++, gcc -m32/GAS, OpenGL/GLUT) with no runtime cross-language bridges.",
+      "During solo or multiplayer play, the game engines run local fixed-timestep loops over 20 CO-mapped enemy archetypes, boss encounters, Chaos Protocol events, and reactive announcer triggers.",
+      "Authenticated clients call Supabase Auth and PostgreSQL SECURITY DEFINER RPCs to create/join 6-character rooms, confirm readiness, and receive the authoritative match_seed and started_at timestamp.",
+      "Both 1v1 clients generate identical waves and chaos timings from Mulberry32, stream ~10 Hz vital telemetry (throttled dynamically at load) over Supabase Realtime WebSockets, and monitor peer presence with a 3-second watchdog.",
+      "At match conclusion, clients submit final scores through atomic finalization RPCs that check wall-clock elapsed time and rate bounds before writing provisional match history and updating segregated leaderboard views."
+    ],
+    stats: [
+      "19/19 Course Outcomes Verified",
+      "508/508 Academic Assertions Passed",
+      "104/104 Web Tests Passed",
+      "20/20 Enemy Archetypes Verified"
+    ],
+    github: "https://github.com/sohamramshette/AIRSTRIKE",
+    demo: "https://airstrike.sohamramshette2007.workers.dev/",
+    theme: "from-blue-600/30 to-cyan-500/30",
+    accent: "text-cyan-500"
+  },
+  "urban-environmental-digital-twin": {
+    title: "Urban Environmental Digital Twin",
+    tagline: "A Pune & PCMC Urban Environmental Modeling & Digital Twin Platform for Next-Hour PM2.5 Forecasting and Policy Counterfactual Simulations.",
+    overview: "The Urban Environmental Digital Twin is an advanced modeling and digital twin platform developed for the Pune Metropolitan Area (PMC & PCMC), Maharashtra. Urban environments generate high-volume, heterogeneous data streams across air quality networks, numerical meteorological simulations, road infrastructure, and diurnal human mobility proxies.\n\nThis platform unifies continuous regulatory CAAQMS monitoring across 6 stations, ECMWF ERA5-Land meteorological covariates, OpenStreetMap road topology, and spatial activity density into an integrated 84,096 station-hour analytical grid. Leveraging regularized regression and gradient-boosted tree ensembles (HistGradientBoosting, Random Forest), it accurately forecasts ambient PM2.5 concentrations at t+1 hour and provides an in-memory counterfactual What-If simulation engine to evaluate the environmental impact of targeted traffic and industrial curbs.",
+    problem: [
+      "Environmental, weather, and urban mobility data streams are fragmented across siloed systems.",
+      "Municipalities lack forward-looking, high-resolution PM2.5 forecasting tools.",
+      "Traditional air quality management relies on reactive reporting rather than predictive intelligence.",
+      "Policy makers cannot simulate the environmental impact of urban interventions before deployment.",
+      "Data sparsity and inconsistent reporting compromise scientific integrity."
+    ],
+    solution: [
+      "Unified multi-source analytical grid covering 6 core Pune & PCMC monitoring stations.",
+      "Integrated 14,016 contiguous hours of ECMWF ERA5-Land weather reanalysis with zero missing values.",
+      "Trained and benchmarked tree ensembles achieving Test MAE 4.05-4.10 µg/m³ with zero data leakage.",
+      "Engineered an in-memory production What-If counterfactual policy simulation engine.",
+      "High-performance FastAPI REST API with zero-disk-I/O in-memory model serving.",
+      "Interactive React 18 / TypeScript geospatial diagnostic dashboard with Leaflet and Recharts."
+    ],
+    techStack: ["Python", "FastAPI", "React 18", "TypeScript", "PostgreSQL", "SQLAlchemy", "Scikit-Learn", "Leaflet", "Recharts", "Docker"],
+    features: [
+      "Multi-Source Environmental Data Grid (84,096 station-hours, 118 engineered features)",
+      "Next-Hour PM2.5 Machine Learning Forecasting (Random Forest & HistGradientBoosting)",
+      "What-If Counterfactual Policy Simulator (evaluate traffic & industrial curb impacts)",
+      "Interactive Geospatial Diagnostic Maps with 1.5km buffer overlays using Leaflet",
+      "High-Performance FastAPI Backend with 50/50 test verification and OpenAPI docs",
+      "Strict Epistemological Data Classification (Observed vs Reanalysis vs Proxies)"
+    ],
+    workflow: [
+      "Continuous ingestion from 6 Pune CAAQMS stations and ECMWF ERA5-Land reanalysis.",
+      "Feature engineering pipeline extracts 118 past-looking atmospheric & spatial covariates.",
+      "In-memory singleton model server executes next-hour PM2.5 inference at t+1 hour.",
+      "User executes hypothetical traffic/industrial policy curbs via counterfactual API.",
+      "What-If simulation engine computes delta impact without altering raw historical records.",
+      "React dashboard visualizes forecast trajectories, spatial buffers, and policy comparisons."
+    ],
+    stats: [
+      "84,096 Station-Hours",
+      "4.05 µg/m³ Test MAE",
+      "118 Features",
+      "50/50 Tests Passed"
+    ],
+    github: "https://github.com/sohamramshette/PCCOE",
+    demo: "https://pccoe-75ji.onrender.com",
+    theme: "from-emerald-600/30 to-teal-600/30",
+    accent: "text-emerald-500"
+  },
   "quizzpulse": {
     title: "QuizzPulse",
     tagline: "Live Interactive Quiz Web Application with Real-Time Analytics and Anti-Tampering Sync.",
