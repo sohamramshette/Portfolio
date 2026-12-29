@@ -11,6 +11,64 @@ import { ArrowLeft, ExternalLink, FileText, ImageIcon, CheckCircle2, Target, Zap
 import { FaGithub as Github } from "react-icons/fa"
 
 const projectDB: Record<string, any> = {
+  "smartslice": {
+    title: "SmartSlice",
+    tagline: "A zero-LLM, SSRF-hardened web extraction API and dashboard that cuts agent page-reading tokens by 75.9% on average through structured Find → Inspect → Open retrieval.",
+    overview: "SmartSlice is an npm-workspaces monorepo (backend + frontend) built for the Hack the Flame 2.0 hackathon with zero Python, no database, no browser automation, and no LLM/embedding API dependencies. It implements the agent-search/1 specification via three endpoints: POST /find discovers and ranks up to 10 candidate sources, POST /inspect extracts, segments, and ranks page outlines within <= 64 KiB, and POST /open returns the exact requested slice (<= 256 KiB) with SHA-256 slice IDs and exact js-tiktoken (cl100k_base) token parity.\n\nAcross 29 commits up through Phase 13.8, the engine grew well beyond a baseline scraper into an empirically benchmarked retrieval pipeline. It adds DNS-pinned SSRF protection, primary-citation discovery (SEC EDGAR, Cornell LII, RFC, PEP), account.cookie authenticated forwarding, Wikipedia chrome stripping, lossless table compaction, non-English wiki and social/video demotion, opt-in bounded PDF extraction (unpdf), opt-in JSONL benchmark tracing with failure classification, and an interactive React 19 dashboard for exploring token savings live.",
+    problem: [
+      "Passing full raw webpages into AI agents wastes thousands of context tokens on navigation, boilerplate, and irrelevant sections.",
+      "Naive text chunking splits tables, drops column headers/units, and causes token counts reported during inspection to drift from returned content.",
+      "Fetching arbitrary URLs exposes servers to SSRF attacks, private-IP redirects, oversized/decompressed payloads, and stalled connections.",
+      "Third-party search results frequently place PDFs, social/video pages, non-English mirrors, or HTTP 403/timeout hosts in the top 3 slots, starving agent inspection budgets.",
+      "Tuning retrieval heuristics purely on intuition risks silent regressions without deterministic ablations and real-page benchmarks."
+    ],
+    solution: [
+      "Implemented the agent-search/1 Find → Inspect → Open workflow with Zod validation, bounded payload budgets (64 KiB / 256 KiB), and exact cl100k_base token counts matching /open byte-for-byte.",
+      "Hardened outbound fetching (fetchPage.js + validateUrl.js) with ipaddr.js unicast-only validation, DNS pinning, redirect re-validation, 4 MiB byte caps, timeouts, transient 503 retry, and optional account.cookie forwarding.",
+      "Built a structured extraction pipeline (parsePage → cleanHtml → Readability/DOM fallback → extractBlocks → segmentContent) with Wikipedia chrome stripping, lossless table compaction, header-preserving oversized table splitting, and UTF-8-safe truncation.",
+      "Combined source-level and slice-level BM25 ranking with usability-tier preflight checks, role-aware query enrichment, primary-citation providers (SEC EDGAR, Cornell LII, RFC, PEP), and social/non-English wiki demotion.",
+      "Added an in-memory LRU (100 entries) + 5 min TTL page cache with in-flight request deduplication and structuredClone isolation shared across /inspect and /open.",
+      "Instrumented opt-in JSONL trace logging, failure classification, offline evaluation corpora, and controlled practice benchmarks—preserving only verified wins (and gating unpdf PDF extraction behind SMARTSLICE_ENABLE_PDF=true)."
+    ],
+    techStack: [
+      "Node.js 24 LTS",
+      "Express 5",
+      "React 19",
+      "Vite 6",
+      "Cheerio & JSDOM",
+      "@mozilla/readability",
+      "js-tiktoken (cl100k_base)",
+      "Zod 4 & ipaddr.js",
+      "unpdf",
+      "Tavily Search API (optional)"
+    ],
+    features: [
+      "Official agent-search/1 HTTP API (POST /find, POST /inspect, POST /open) plus /api/health and an interactive React 19 + Vite 6 dashboard displaying live outlines, previews, and outline-relative token stats.",
+      "Multi-provider discovery prioritizing benchmark search_url, direct URLs in queries, primary-citation resolvers (SEC EDGAR, Cornell LII, RFC, PEP), and optional Tavily advanced search with preflight accessibility filtering.",
+      "SSRF-safe fetcher supporting DNS pinning, unicast IP checks, redirect validation, 4 MiB streaming/decompression limits, optional account.cookie auth forwarding, and opt-in bounded PDF extraction (unpdf).",
+      "Weighted BM25 ranking preserving compound technical identifiers (v2.4.1, CVE-2025-12345), exact entity-year alignment, body-coverage signals, table/banner/caption awareness, and deterministic tie-breaking.",
+      "In-memory LRU + TTL page cache with concurrent in-flight deduplication, immutable slice_id hashing (SHA-256), and consistent cl100k_base token budgeting.",
+      "Full observability and evaluation harness including opt-in redacted trace logging, automated failure classification, ablation scripts, and 30 registered offline backend test suites."
+    ],
+    workflow: [
+      "An AI agent or the React dashboard sends POST /find with a query, optional role, freshness limit, and search metadata.",
+      "discoveryService resolves candidates from search_url, embedded URLs, primary-citation providers, or Tavily, runs bounded preflight usability probes, and ranks sources via rankSources (usability tier, BM25, authority, freshness, trust).",
+      "On POST /inspect, the backend checks pageCache (LRU + TTL + in-flight dedup) before fetching the target page through SSRF-hardened fetchPage (with optional account.cookie forwarding or opt-in PDF extraction).",
+      "pagePipeline cleans HTML, strips chrome, runs script-disabled JSDOM + Mozilla Readability (falling back to DOM roots when structured sections/tables would be lost), extracts semantic blocks, and compacts/segments content into heading-aware slices.",
+      "Weighted BM25 ranks slices against the query while js-tiktoken (cl100k_base) counts exact tokens for the bounded content string and returns the compact outline (<= 64 KiB).",
+      "On POST /open, the server returns the exact cached slice matching slice_id with UTF-8-safe truncation (<= 256 KiB), optionally writing redacted trace events for post-run benchmark analysis."
+    ],
+    stats: [
+      "75.9% Avg Token Reduction",
+      "95.0% Top-3 Answer Coverage",
+      "16/55 Peak Practice Score",
+      "5.22ms Avg /open Latency"
+    ],
+    github: "https://github.com/sohamramshette/Flame-2.0",
+    demo: "",
+    theme: "from-amber-600/30 to-orange-600/30",
+    accent: "text-amber-500"
+  },
   "ecovision-ai": {
     title: "EcoVision AI",
     tagline: "A multi-model AI waste detection and PostGIS hotspot-mapping platform connecting citizen reporting portals with municipal monitoring dashboards.",

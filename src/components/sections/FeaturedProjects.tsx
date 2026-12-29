@@ -12,6 +12,17 @@ import { fadeIn } from "@/lib/motion"
 
 const projects = [
   {
+    slug: "smartslice",
+    title: "SmartSlice",
+    description: "AI-agent webpage extraction engine and React dashboard implementing the agent-search/1 Find → Inspect → Open contract with SSRF-safe fetching, weighted BM25 ranking, lossless table compaction, and exact cl100k_base tokenization.",
+    tags: ["Node.js", "Express 5", "React 19", "BM25 Ranking", "Web Extraction"],
+    github: "https://github.com/sohamramshette/Flame-2.0",
+    demo: "",
+    status: "Completed",
+    year: "December 2026",
+    color: "from-amber-500/30 to-orange-500/30",
+  },
+  {
     slug: "ecovision-ai",
     title: "EcoVision AI",
     description: "Full-stack environmental waste monitoring platform combining a FastAPI + Supabase PostGIS backend, a React/TypeScript dual-portal web app, and a three-model vision fusion pipeline (YOLO11m, Groq Vision, and Gemini Vision).",
