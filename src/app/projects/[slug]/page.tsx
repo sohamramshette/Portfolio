@@ -127,6 +127,64 @@ const projectDB: Record<string, any> = {
     theme: "from-green-600/30 to-emerald-600/30",
     accent: "text-green-500"
   },
+  "privacy-tracker": {
+    title: "Privacy Tracker",
+    tagline: "An ethical-hacking lab platform demonstrating real-time GPS, browser fingerprinting, and camera-permission risks behind realistic web interfaces—secured with production-grade backend hardening.",
+    overview: "Privacy Tracker (Live Location Tracker & Live Photo Capture, by AutoGraph) is a cybersecurity demonstration and ethical-hacking workshop suite illustrating what modern browsers reveal once a user grants location or camera permissions on an unfamiliar link. It pairs plausible demo frontends—a weather app (/weather), a package delivery tracker (/delivery), and RAM/storage game-compatibility checkers (/camera, /game2)—with a live diagnostics collector (diagnostics.js) that gathers OS architecture, device model via High-Entropy Client Hints, network metrics, battery state, and GPS coordinates. On the camera demo pages, a consent-gated session workflow (5s/10s/30s intervals) shows how continuous browser capture feeds remote storage once camera access is granted.\n\nBehind the awareness demos sits a hardened operator console designed to avoid exposing workshop data: an authenticated Socket.IO dashboard (/), live Leaflet map (/map), and private verification gallery (/admin/gallery) with single, batch, and delete-all controls. The server enforces cryptographic 32-byte sessions, timingSafeEqual credential checks, per-session HMAC-SHA256 CSRF tokens, JPEG/PNG/WebP magic-byte checks, atomic writes with rollback, sliding-window rate limits, disk quotas, strict CSP headers, and Cloudflare HTTP/2 tunneling for HTTPS access.",
+    problem: [
+      "Users routinely click \"Allow\" on location and camera prompts inside everyday-looking links (weather, delivery, game checks) without realizing how much live telemetry and imagery gets exposed.",
+      "Static slides fail to teach social-engineering and browser-permission hygiene as effectively as a live, interactive workshop demonstration.",
+      "Browsers block Geolocation and getUserMedia camera APIs on insecure remote HTTP origins, making controlled mobile lab demos difficult over plain LANs.",
+      "Even security-demo servers become attack surfaces if they rely on static cookies, unvalidated base64 uploads, public photo folders, or unprotected admin deletion routes.",
+      "WebSocket dashboards that broadcast filenames, paths, or raw image buffers risk leaking sensitive lab artifacts to unauthorized listeners."
+    ],
+    solution: [
+      "Built realistic, isolated awareness-demo frontends (/weather, /delivery, /camera, /game2) demonstrating browser GPS, High-Entropy Client Hints fingerprinting, battery/network profiling, and timed camera capture—backed by explicit pre-session consent modals and start/stop controls.",
+      "Added automated Cloudflare HTTP/2 quick-tunneling (--protocol http2 over TCP 443) so mobile and desktop browsers can test HTTPS-only Geolocation and Camera APIs even when QUIC/UDP 7844 is restricted.",
+      "Implemented timingSafeEqual login verification, rotating 32-byte server-side sessions (HttpOnly, SameSite=Lax, Secure), TTL cleanup, and strict startup validation blocking default credentials in production.",
+      "Isolated uploaded captures inside ./storage/uploads (outside /public) with JPEG/PNG/WebP magic-byte checks, random UUID filenames, two-phase atomic batch writes with rollback, 500MB quotas (HTTP 507), and 15 req/min IP rate limits (HTTP 429).",
+      "Required per-session HMAC-SHA256 CSRF tokens for single, batch, and bulk deletion in /admin/gallery, plus automatic boot-time catalog reconciliation (syncCatalogWithDisk()).",
+      "Enforced strict CSP, Permissions-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, header stripping, and sanitized count-only Socket.IO events."
+    ],
+    techStack: [
+      "Node.js 18+",
+      "Express 4",
+      "Socket.IO 4",
+      "Leaflet.js / OpenStreetMap",
+      "Tarkine Templates",
+      "Cloudflared (HTTP/2 Tunnel)",
+      "MediaDevices (getUserMedia) API",
+      "Geolocation / Client Hints / Battery APIs",
+      "Node.js Crypto (HMAC-SHA256)",
+      "node:test"
+    ],
+    features: [
+      "Realistic social-engineering awareness demo views—Weather (/weather), Delivery Tracker (/delivery), and RAM/Storage Game Checkers (/camera, /game2)—built for controlled ethical-hacking labs.",
+      "Consent-gated live camera capture supporting 5s/10s/30s intervals, batch uploads (up to 10 photos / 5 MB each), active-session status indicators, and instant session termination.",
+      "Real-time GPS tracking and interactive Leaflet/OpenStreetMap visualization (/map) paired with diagnostics.js device fingerprinting (High-Entropy Client Hints, network RTT/downlink, battery status).",
+      "Private CSRF-protected admin gallery (/admin/gallery) supporting newest-first browsing, authenticated image streaming, single delete, batch delete, and delete-all cleanup.",
+      "Defense-in-depth Express backend with server-side sessions, magic-byte validation, atomic rollback, disk quotas, rate limiting, strict CSP, unauthenticated /health check, and graceful shutdown.",
+      "Six node:test verification suites covering auth/session security, automatic camera capture, batch deletion, session UX, visual redesign, and production readiness."
+    ],
+    workflow: [
+      "The server validates secrets via config.validateConfig(), reconciles ./storage/uploads into memory (syncCatalogWithDisk()), applies CSP/security headers, and opens an optional Cloudflare HTTP/2 HTTPS tunnel.",
+      "Workshop participants visit a demo page (/weather, /delivery, /camera, or /game2), triggering standard browser permission requests (and a pre-session consent modal for camera capture).",
+      "On location-demo pages, diagnostics.js gathers client hardware, network, battery, and GPS metrics, validating [-90, 90] / [-180, 180] bounds before storing them in TARGETS and pushing live Socket.IO updates.",
+      "On camera-demo pages, timed 5s/10s/30s captures upload batches that pass rate limits, format/size checks, JPEG/PNG/WebP magic-byte verification, and storage quotas before atomic disk writes under UUID filenames.",
+      "Instructors authenticate through /login (timingSafeEqual + rotating HttpOnly session cookie) to demonstrate live exposure on the / dashboard and /map Leaflet tracker via sanitized Socket.IO events.",
+      "After the demo, operators review captured samples in /admin/gallery and purge individual, selected, or all stored files via HMAC-SHA256 CSRF-protected endpoints."
+    ],
+    stats: [
+      "8 Interactive Views",
+      "6 Test Suites",
+      "56 Automated Tests",
+      "500MB Storage Quota"
+    ],
+    github: "https://github.com/sohamramshette/live-location",
+    demo: "",
+    theme: "from-blue-600/30 to-cyan-500/30",
+    accent: "text-cyan-500"
+  },
   "slimora": {
     title: "SLIMORA",
     tagline: "An editorial 3D product storefront bringing handmade, borax-free slime to life with scroll-linked GLSL fluid morphing, an interactive packaging studio, and zero-dependency ASMR sound synthesis.",

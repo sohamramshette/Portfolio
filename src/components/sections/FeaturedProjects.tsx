@@ -34,6 +34,17 @@ const projects = [
     color: "from-green-500/30 to-emerald-500/30",
   },
   {
+    slug: "privacy-tracker",
+    title: "Privacy Tracker",
+    description: "Ethical-hacking and cybersecurity awareness demo (Live Location Tracker & live photo capture) modeling how realistic web lures request browser GPS, device telemetry, and consent-gated camera captures—feeding a hardened, CSRF-protected admin dashboard, Leaflet map, and private gallery.",
+    tags: ["Cybersecurity", "Ethical Hacking", "Node.js", "Socket.IO", "AppSec"],
+    github: "https://github.com/sohamramshette/live-location",
+    demo: "",
+    status: "Completed",
+    year: "November 2026",
+    color: "from-blue-500/30 to-cyan-500/30",
+  },
+  {
     slug: "slimora",
     title: "SLIMORA",
     description: "Interactive 3D product showcase and ordering website for handmade, borax-free tactile slime, pairing a scroll-choreographed GLSL slime and glass jar studio with procedural Web Audio ASMR effects and a WhatsApp-ready order builder.",
