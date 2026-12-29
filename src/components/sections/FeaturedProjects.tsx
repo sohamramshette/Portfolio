@@ -103,6 +103,17 @@ const projects = [
     color: "from-indigo-500/30 to-blue-500/30",
   },
   {
+    slug: "placeiq",
+    title: "PlaceIQ",
+    description: "Full-stack AI campus placement, LMS, and institutional career ecosystem connecting students, recruiters, and colleges on Next.js 16, React 19, PostgreSQL/Prisma, Socket.IO, and WebRTC—with ATS resume analysis, Vapi AI voice mock interviews, live coding rooms, Docling document forensics, and an adaptive login shield.",
+    tags: ["Next.js 16", "Prisma", "Socket.IO", "WebRTC", "Groq AI"],
+    github: "https://github.com/dhruvwadyalkar-svg/KRU_SKH",
+    demo: "https://www.placeiq.site",
+    status: "Completed",
+    year: "September 2026",
+    color: "from-emerald-500/30 to-teal-500/30",
+  },
+  {
     slug: "jarvis",
     title: "JARVIS",
     description: "Modular Clean Architecture Python personal AI assistant featuring offline \"Hey JARVIS\" wake-word detection, real-time voice conversation, multi-provider LLM reasoning with tool calling, hybrid SQLite FTS5 + local vector memory, screen vision, browser automation, and DAG task execution.",

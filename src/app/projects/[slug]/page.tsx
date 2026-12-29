@@ -465,6 +465,64 @@ const projectDB: Record<string, any> = {
     theme: "from-indigo-600/30 to-blue-600/30",
     accent: "text-blue-500"
   },
+  "placeiq": {
+    title: "PlaceIQ",
+    tagline: "A multi-stakeholder AI placement and talent-intelligence ecosystem uniting 89 Next.js pages, live WebRTC coding interviews, document verification, and adaptive zero-trust auth.",
+    overview: "PlaceIQ (KRU_SKH) is an end-to-end campus placement and career-intelligence platform serving three stakeholder portals—Students (/student), Companies/Recruiters (/company), and Institutions/Colleges (/institution). Students analyze resumes for ATS readiness, detect skill gaps, follow personalized 4-week AI roadmaps, take LMS courses/quizzes/assignments, practice voice mock interviews via Vapi AI, and store verified academic marksheets in an encrypted vault. Recruiters access candidate matching, department/branch Talent Intelligence dashboards, drive management, and real-time Monaco + WebRTC technical interview rooms with in-session scoring.\n\nInstitution admins monitor placement analytics, audit uploaded academic documents through a companion Python FastAPI microservice (docling-service powered by Docling, PyMuPDF, RapidOCR ONNX, imagehash, and OpenCV), manage trainers and certifications, and operate an inter-college resource-sharing marketplace. Security runs through an Intelligent Login Shield (loginRiskEngine.ts, clientDevice.ts) combining browser/OS fingerprinting, impossible-travel heuristics, 6-digit SHA-256 OTP emails via Resend, 7-day trusted-device cookies, and automatic 12-round bcrypt upgrades.",
+    problem: [
+      "Campus placement workflows fragment resumes, skill training, coding tests, interview feedback, and academic verification across disconnected tools.",
+      "Traditional mock interviews and static job boards give students little personalized ATS, behavioral, or skill-gap feedback before drives.",
+      "Technical recruiting lacks integrated rooms pairing synchronized live code editing, P2P video/audio, and rubric scoring directly linked to candidate records.",
+      "Colleges struggle to detect duplicate, altered, or low-quality academic marksheets and efficiently share labs, halls, and trainers across departments or partner campuses.",
+      "Shared student/admin accounts face credential stuffing and unfamiliar-device access risks without adaptive step-up verification."
+    ],
+    solution: [
+      "Architected a unified Next.js 16 + custom Socket.IO server (server/server.js) backed by 79 Prisma/PostgreSQL models (Supabase with PgBouncer pooling) serving 89 App Router pages and 185 API route handlers.",
+      "Built Student AI tools powered by Groq (Llama 3.3 70B), pdf-parse, tesseract.js, and Vapi AI for ATS scoring, semantic skill-gap detection, 4-week roadmaps, LMS assistance, and live voice mock interviews with PDF reports.",
+      "Engineered collaborative recruiter interview rooms synchronizing @monaco-editor/react over Socket.IO rooms with embedded WebRTC P2P video/audio (simple-peer / Daily.co) and 100-point scoring rubrics.",
+      "Added a Python FastAPI docling-service alongside Node verification libraries (qr, sharp, pdf-lib) for OCR extraction, perceptual duplicate matching, quality scoring, and tamper-signal auditing.",
+      "Implemented an adaptive Login Shield evaluating device fingerprints, IP velocity, and failed-attempt lockouts—triggering Resend SHA-256 OTP challenges with optional 7-day trusted-device cookies and transparent bcrypt auto-upgrades.",
+      "Built single-college department/branch Talent Intelligence comparisons, LMS course/quiz/certificate modules, and an inter-college resource-booking marketplace."
+    ],
+    techStack: [
+      "Next.js 16 (App Router)",
+      "React 19 & TypeScript 5",
+      "PostgreSQL (Supabase) & Prisma 5",
+      "Socket.IO 4.8 & WebRTC",
+      "Groq AI (Llama 3.3 70B)",
+      "Vapi AI Voice Agent",
+      "Monaco Editor",
+      "FastAPI Docling Service (PyMuPDF / RapidOCR / OpenCV)",
+      "Resend Email & jose JWT / bcryptjs",
+      "Recharts / Tesseract.js"
+    ],
+    features: [
+      "Three-portal ecosystem (Student, Company, Institution) spanning 89 App Router pages, LMS courses/assignments/quizzes/certificates, placement drives, and department-level Talent Intelligence analytics.",
+      "AI career suite offering PDF/image ATS resume scoring, skill-gap analysis, 4-week learning roadmaps, dream-company prep mode, behavioral webcam analysis, and Vapi AI voice mock interviews.",
+      "Real-time collaborative Coding Judge combining Monaco Editor, Socket.IO room synchronization, shareable room IDs, embedded WebRTC audio/video, and structured candidate scoring out of 100.",
+      "Document Verification Vault with encrypted storage (Supabase + AES-256), Python docling-service (Docling, PyMuPDF, RapidOCR, imagehash, OpenCV), QR checks, and institutional audit queues.",
+      "Adaptive Login Shield combining client browser/OS detection, risk scoring (loginRiskEngine.ts), failed-attempt lockouts, Resend 6-digit SHA-256 OTPs, 7-day trusted devices, and bcrypt password auto-upgrades.",
+      "Inter-college resource-sharing marketplace managing shared labs, equipment, trainers, booking requests, and sharing agreements backed by PostgreSQL/Prisma."
+    ],
+    workflow: [
+      "Users authenticate through role-specific routes where clientDevice.ts and loginRiskEngine.ts evaluate device history, IP velocity, and failed attempts before issuing a signed HTTP-only JWT cookie or triggering a Resend OTP challenge.",
+      "Next.js 16 App Router pages call 185 typed API route handlers interacting with Supabase PostgreSQL via a centralized Prisma 5 singleton (src/lib/prisma.ts) spanning 79 relational models.",
+      "Career and LMS workflows dispatch resume parsing, ATS/skill-gap analysis, and study-plan requests to Groq (Llama 3.3 70B), while mock interviews stream live voice directly through the Vapi AI Web SDK.",
+      "Academic marksheets and certificates flow through Node storage/encryption helpers and the FastAPI docling-service (PyMuPDF, Docling, RapidOCR, OpenCV, imagehash) to populate OCR results, QR checks, duplicate matches, and tamper records.",
+      "Recruiters and students join collaborative Coding Judge rooms via shareable IDs; server/server.js (unified Next.js + Socket.IO) relays Monaco editor sync and WebRTC signaling for P2P video interviews.",
+      "Evaluated interview scores, LMS progress, resource bookings, and placement drive applications update live across Student, Company, and Institution dashboards."
+    ],
+    stats: [
+      "89 App Router Pages",
+      "185 API Route Handlers",
+      "79 Prisma Data Models",
+      "33 Core Library Modules"
+    ],
+    github: "https://github.com/dhruvwadyalkar-svg/KRU_SKH",
+    demo: "https://www.placeiq.site",
+    theme: "from-emerald-600/30 to-teal-600/30",
+    accent: "text-emerald-500"
+  },
   "jarvis": {
     title: "JARVIS",
     tagline: "A provider-agnostic, 37,000-line Python AI assistant built on Dependency Inversion across 19 subpackages for voice, vision, memory, web research, and safe autonomous desktop control.",
