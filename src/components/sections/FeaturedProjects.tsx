@@ -3,7 +3,7 @@
 import { useState, useRef } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import Tilt from "react-parallax-tilt"
-import { ExternalLink, Calendar, Activity, FileText, ImageIcon } from "lucide-react"
+import { ExternalLink, Calendar, Activity, FileText, ImageIcon, Play } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa"
 import Link from "next/link"
 import { MagneticButton } from "@/components/ui/MagneticButton"
@@ -11,6 +11,18 @@ import { Section } from "@/components/layout/Section"
 import { fadeIn } from "@/lib/motion"
 
 const projects = [
+  {
+    slug: "slimora",
+    title: "SLIMORA",
+    description: "Interactive 3D product showcase and ordering website for handmade, borax-free tactile slime, pairing a scroll-choreographed GLSL slime and glass jar studio with procedural Web Audio ASMR effects and a WhatsApp-ready order builder.",
+    tags: ["React 19", "Three.js", "GLSL Shaders", "GSAP", "Tailwind CSS"],
+    github: "https://github.com/sohamramshette/chemical",
+    demo: "https://slimora11.netlify.app/",
+    video: "https://www.youtube.com/shorts/-8VuFCX2Mgo",
+    status: "Completed",
+    year: "November 2026",
+    color: "from-emerald-500/30 to-teal-500/30",
+  },
   {
     slug: "airstrike",
     title: "AIRSTRIKE",
@@ -287,6 +299,12 @@ function ProjectCard({ project, isEven, shouldReduceMotion, index }: { project: 
           {project.demo && (
             <a href={project.demo} target="_blank" rel="noreferrer" className="p-3.5 rounded-full glass-panel hover:bg-white/10 transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none text-primary hover:text-primary/80 hover:shadow-[0_0_20px_rgba(37,99,235,0.3)]" aria-label="View Live Demo">
               <ExternalLink size={20} />
+            </a>
+          )}
+
+          {project.video && (
+            <a href={project.video} target="_blank" rel="noreferrer" className="p-3.5 rounded-full glass-panel hover:bg-white/10 transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none text-rose-500 hover:text-rose-400 hover:shadow-[0_0_20px_rgba(244,63,94,0.3)]" aria-label="Watch Video Demo" title="Watch Video">
+              <Play size={20} />
             </a>
           )}
         </motion.div>

@@ -7,10 +7,67 @@ import { Footer } from "@/components/layout/Footer"
 import { CustomCursor } from "@/components/ui/CustomCursor"
 import { motion, useScroll, useTransform } from "framer-motion"
 import Link from "next/link"
-import { ArrowLeft, ExternalLink, FileText, ImageIcon, CheckCircle2, Target, Zap, LayoutTemplate } from "lucide-react"
+import { ArrowLeft, ExternalLink, FileText, ImageIcon, CheckCircle2, Target, Zap, LayoutTemplate, Play } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa"
 
 const projectDB: Record<string, any> = {
+  "slimora": {
+    title: "SLIMORA",
+    tagline: "An editorial 3D product storefront bringing handmade, borax-free slime to life with scroll-linked GLSL fluid morphing, an interactive packaging studio, and zero-dependency ASMR sound synthesis.",
+    overview: "SLIMORA is the web showcase created for a handmade, borax-free slime product line (repo: chemical), designed to turn a tactile physical craft into an engaging browser experience. Rather than static product cards, a single transparent WebGL canvas floats persistently across all six editorial sections (Hero, The Slime, Play, Everyday Uses, Our Story, and Order), guiding a living 3D slime mesh through 16 scroll-driven keyframes—pouring into an optical 3D jar, morphing into ribbons and hollow rings, and settling inside dedicated negative-space stages so text stays clear and readable.\n\nBeneath the visuals, custom GLSL simplex-noise vertex shaders handle raycast poke indentations, concentric fluid ripples, and volume-preserving squash-and-stretch physics, complemented by a 2D HTML5 Canvas viscous cursor trail and a pure Web Audio API synthesizer for squish, bubble-pop, stretch, and click SFX. Visitors can test four preset formulas (Sage Glaze, Soft Lavender, Ivory Butter, Forest Glaze), adjust fluid viscosity live, explore everyday uses, and assemble single or 6-pack orders exported directly as pre-filled WhatsApp confirmation messages.",
+    problem: [
+      "Handmade sensory products like slime rely on stretch, sheen, and sound that flat photos alone struggle to convey online.",
+      "Heavy external HDRI environment maps, 3D model files, and audio clips slow page loads and add fragile asset dependencies.",
+      "Placing interactive 3D visuals behind scrollable copy often causes readability clashes or blocks clicks on buttons and form inputs.",
+      "Small-batch student/indie makers need a fast, zero-backend ordering flow that calculates bundle pricing and hands clean details straight to chat."
+    ],
+    solution: [
+      "Built a persistent, full-viewport Three.js scene (PersistentSlimeScene) anchored to 16 GSAP ScrollTrigger waypoints that steer the slime into open negative-space stages across every section.",
+      "Injected custom GLSL simplex noise into MeshPhysicalMaterial via onBeforeCompile for raycasted poke dents, concentric ripples, torus/ribbon morphs, and volume-preserving squash-and-stretch.",
+      "Generated studio softbox reflections, curved jar labels, fluid cursor puddles, and all four ASMR sound effects procedurally on the client using Canvas 2D and the Web Audio API (no external HDRs or MP3s required).",
+      "Layered the WebGL canvas with pointer-events-none and eventSource delegation while keeping UI controls at higher z-index so text stays crisp and both the slime and page controls stay responsive.",
+      "Implemented a client-side OrderSection supporting single jars (Rs. 30) and 6-packs (Rs. 150, Save Rs. 30), assorted mixes, form validation, confetti feedback, generated SLM-XXXX order IDs, and pre-formatted WhatsApp checkout links."
+    ],
+    techStack: [
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS 4",
+      "Three.js",
+      "React Three Fiber",
+      "@react-three/drei",
+      "GSAP (ScrollTrigger)",
+      "Custom GLSL Shaders",
+      "Web Audio API",
+      "canvas-confetti"
+    ],
+    features: [
+      "Scroll-choreographed persistent 3D slime mesh traveling smoothly across 6 editorial sections while morphing between droplet, hollow \"O\" ring, and stretched ribbon geometries.",
+      "Interactive 3D Packaging Studio (StudioGlassJar) featuring a refractive glass jar, procedurally painted curved paper label, drag-to-rotate control, and toggleable aero-seal lid.",
+      "Real-time texture lab (PlaySection) with 4 formula presets (Sage Glaze, Soft Lavender, Ivory Butter, Forest Glaze), live viscosity slider (10%–80%), shape morph selector, and squish impulse trigger.",
+      "Layered 2D HTML5 Canvas background (SlimeBackground) simulating a sticky viscous cursor head with 4 trailing spring-physics droplets tinted to the active formula.",
+      "Zero-dependency procedural Web Audio ASMR engine generating wet squish, bubble-pop, slow stretch, and subtle click sounds with a header mute toggle.",
+      "Client-side order builder with live bundle savings math, validation, order reference generation, confetti confirmation, and one-tap WhatsApp order message export."
+    ],
+    workflow: [
+      "SlimeProvider initializes shared React Context state for active formula presets, material parameters, shape morph mode, jar lid/rotation state, scroll metrics, and squish impulses.",
+      "useSlimeScrollTimeline attaches a GSAP ScrollTrigger listener to document.body, interpolating scroll progress across 16 waypoints while firing squish impulses on fast stops or direction reversals.",
+      "PersistentSlimeScene renders a fixed, alpha-transparent React Three Fiber Canvas over the page so TravelingSlimeMesh and StudioGlassJar respond to pointer events without blocking underlying DOM controls.",
+      "TravelingSlimeMesh updates damped harmonic physics, volume-preserving squash/stretch scaling, and custom GLSL shader uniforms each frame while syncing with the sticky 2D SlimeBackground fluid canvas.",
+      "User interactions—poking the mesh, dragging to stretch, toggling the jar lid, switching formulas, or dragging the viscosity slider—mutate context state and trigger procedural Web Audio API sound effects.",
+      "OrderSection validates customer details, computes single vs. 6-pack totals, fires a canvas-confetti celebration, generates an SLM-XXXX reference, and opens a URL-encoded WhatsApp confirmation message."
+    ],
+    stats: [
+      "4 Slime Formulas",
+      "3 3D Morph Shapes",
+      "16 Scroll Keyframes",
+      "4 Procedural SFX"
+    ],
+    github: "https://github.com/sohamramshette/chemical",
+    demo: "https://slimora11.netlify.app/",
+    video: "https://www.youtube.com/shorts/-8VuFCX2Mgo",
+    theme: "from-emerald-600/30 to-teal-600/30",
+    accent: "text-emerald-500"
+  },
   "airstrike": {
     title: "AIRSTRIKE",
     tagline: "A dual-client 2D space shooter and standalone four-subject computer science suite verifying 19 course outcomes across OOP, data structures, assembly, graphics, and real-time multiplayer.",
@@ -595,12 +652,18 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                 <h3 className="text-3xl font-black mb-10">Explore the Project</h3>
                 
                 <div className="flex flex-wrap justify-center gap-6">
-                  {(project?.github || project?.demo || project?.pdf || project?.poster) ? (
+                  {(project?.github || project?.demo || project?.video || project?.pdf || project?.poster) ? (
                     <>
                       {project.demo && (
                         <a href={project.demo} target="_blank" rel="noreferrer" className="px-10 py-5 rounded-full bg-primary text-white font-bold hover:bg-secondary transition-all shadow-[0_10px_30px_rgba(37,99,235,0.4)] hover:shadow-[0_15px_40px_rgba(37,99,235,0.6)] flex items-center space-x-3 group text-lg hover:-translate-y-1">
                           <ExternalLink size={24} className="group-hover:rotate-12 transition-transform" />
                           <span>View Live Demo</span>
+                        </a>
+                      )}
+                      {project.video && (
+                        <a href={project.video} target="_blank" rel="noreferrer" className="px-10 py-5 rounded-full glass-panel hover:bg-white/10 font-bold transition-all flex items-center space-x-3 group text-lg hover:-translate-y-1 text-rose-500 hover:shadow-[0_10px_30px_rgba(244,63,94,0.25)]">
+                          <Play size={24} className="group-hover:scale-110 transition-transform" />
+                          <span>Watch Video</span>
                         </a>
                       )}
                       {project.github && (
